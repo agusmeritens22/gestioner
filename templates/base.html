@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>{{ title or "ERP Negocio" }}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between h-16">
+        
+        <!-- Logo -->
+        <div class="flex-shrink-0 flex items-center font-bold text-xl text-green-600">
+          MiNegocio
+        </div>
+
+        <!-- Menú -->
+        <div class="hidden sm:flex sm:space-x-8 items-center">
+          
+          <!-- Clientes -->
+          <div class="relative group">
+            <button class="text-gray-700 hover:text-green-600">Clientes ▾</button>
+            <div class="absolute hidden group-hover:block bg-white shadow-md rounded-md mt-2 py-2 w-40">
+              <a href="{{ url_for('clientes_nuevo') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Nuevo+</a>
+              <a href="{{ url_for('clientes_index') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Listado</a>
+            </div>
+          </div>
+
+          <!-- Ventas -->
+          <div class="relative group">
+            <button class="text-gray-700 hover:text-green-600">Ventas ▾</button>
+            <div class="absolute hidden group-hover:block bg-white shadow-md rounded-md mt-2 py-2 w-48">
+              <a href="{{ url_for('ventas_nuevo') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Nuevo Pedido</a>
+              <a href="{{ url_for('ventas_pendientes') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Pendientes</a>
+              <a href="{{ url_for('ventas_finalizados') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Finalizados</a>
+            </div>
+          </div>
+
+          <!-- Compras -->
+          <div class="relative group">
+            <button class="text-gray-700 hover:text-green-600">Compras ▾</button>
+            <div class="absolute hidden group-hover:block bg-white shadow-md rounded-md mt-2 py-2 w-48">
+              <a href="{{ url_for('compras_productos') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Productos</a>
+              <a href="{{ url_for('compras_stock') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Stock</a>
+              <a href="{{ url_for('compras_deposito') }}" class="block px-4 py-2 text-sm text-gray-700 hover:bg-gray-100">Depósito</a>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Usuario -->
+        <div class="flex items-center">
+          <span class="mr-3 text-gray-700">Hola, Agus</span>
+          <button class="bg-green-600 text-white px-3 py-1 rounded-md">Salir</button>
+        </div>
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- Contenido dinámico -->
+  <div class="p-6">
+    {% block content %}{% endblock %}
+  </div>
+
+</body>
+</html>
